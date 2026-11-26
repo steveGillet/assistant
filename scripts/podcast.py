@@ -15,7 +15,7 @@ from pydub import AudioSegment
 from pypdf import PdfReader
 
 from grapefruit.env import get_xai_api_key
-from grapefruit.paths import GENERATED, ensure_dirs
+from grapefruit.paths import GENERATED, ensure_dirs, jingle_wav
 from grapefruit.tts import synthesize_text
 
 TEXT_MODEL = os.getenv("GROK_TEXT_MODEL", "grok-4.6")
@@ -191,8 +191,13 @@ if __name__ == "__main__":
     outro_summary = " ".join([f"{sec['title']}: [discussed in detail]." for sec in sections])
     outro_script = generate_script_segment(outro_summary, xai_key, segment_type="outro")
     
-    # Load jingle
-    jingle = AudioSegment.from_wav("jingle.wav")
+    jingle_path = jingle_wav()
+    if not jingle_path.is_file():
+        raise SystemExit(
+            f"Podcast jingle missing at {jingle_path}. "
+            "Copy jingle.wav into assets/."
+        )
+    jingle = AudioSegment.from_wav(str(jingle_path))
 
     # Determine output format
     out_format = "wav" if args.output.endswith(".wav") else "mp3"

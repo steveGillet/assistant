@@ -43,6 +43,10 @@ Long jobs (podcast, paper-to-audio, long scripts) should be started and allowed 
 3. Convert to audio with `venv/bin/python scripts/extractAudio.py`.
 4. Rename `generated/extracted_audio.wav` to a descriptive name in `generated/` based on the paper title before playing.
 
+## Audiobooks
+
+LibriVox (https://librivox.org) is a source for public-domain audiobooks. When the user asks for an audiobook, check LibriVox if the work is old enough to be in the public domain. Save the files under `generated/<short-title>/`. LibriVox hosts the audio on archive.org (chapter MP3s, and often one m4b). Prefer those official files. If archive.org does not connect, say so, and do not substitute a different recording without naming where it came from.
+
 ## Playback
 
 Play audio or video once with `vlc --play-and-exit` (or `cvlc --play-and-exit`). Run playback in the background so the CLI can return a summary.

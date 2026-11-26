@@ -36,3 +36,13 @@ def ack_wav() -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def jingle_wav() -> Path:
+    for candidate in (
+        ASSETS / "jingle.wav",
+        ROOT / "jingle.wav",
+    ):
+        if candidate.is_file():
+            return candidate
+    return ASSETS / "jingle.wav"

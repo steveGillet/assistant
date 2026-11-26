@@ -5,6 +5,7 @@ __pycache__/
 .grok_cli_session
 *.wav
 !assets/ack.wav
+!assets/jingle.wav
 *.pdf
 *.txt
 !requirements.txt
